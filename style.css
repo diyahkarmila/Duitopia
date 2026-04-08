@@ -1,0 +1,133 @@
+:root {
+  --primary: #4f46e5;
+  --secondary: #7c3aed;
+  --light-bg: #f6f8fc;
+  --card-radius: 24px;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(79, 70, 229, 0.14), transparent 28%),
+    radial-gradient(circle at top right, rgba(124, 58, 237, 0.12), transparent 22%),
+    linear-gradient(180deg, #f8fbff 0%, #f4f7fb 100%);
+  color: #1f2937;
+}
+
+.auth-page,
+.dashboard-page {
+  min-height: 100vh;
+}
+
+.auth-card,
+.hero-card,
+.card,
+.stat-card {
+  border-radius: var(--card-radius);
+}
+
+.auth-side {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+}
+
+.auth-card .form-control,
+.auth-card .form-select,
+#transactionForm .form-control,
+#transactionForm .form-select,
+#transactionForm textarea {
+  border-radius: 14px;
+  padding: 0.8rem 1rem;
+  border: 1px solid #dbe3f0;
+}
+
+.btn {
+  border-radius: 14px;
+  font-weight: 600;
+}
+
+.hero-card {
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.12), rgba(124, 58, 237, 0.1)), #fff;
+  border: 1px solid rgba(79, 70, 229, 0.08);
+  border-radius: 28px;
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.08);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.stat-card {
+  background: #fff;
+  padding: 1rem;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+  border: 1px solid #edf1f7;
+}
+
+.stat-card.full {
+  grid-column: 1 / -1;
+}
+
+.stat-card small {
+  display: block;
+  color: #64748b;
+  margin-bottom: 6px;
+}
+
+.stat-card h3,
+.stat-card h4 {
+  margin: 0;
+  font-weight: 700;
+}
+
+.card {
+  box-shadow: 0 12px 35px rgba(15, 23, 42, 0.06);
+}
+
+.custom-table thead th {
+  color: #64748b;
+  font-size: 0.9rem;
+  border-bottom-width: 1px;
+}
+
+.custom-table tbody tr {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.custom-table tbody tr:hover {
+  background: #fafbff;
+}
+
+.data-note {
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 18px;
+  padding: 1rem;
+}
+
+.navbar-brand {
+  letter-spacing: 0.3px;
+}
+
+.form-control:focus,
+.form-select:focus,
+textarea:focus {
+  box-shadow: 0 0 0 0.25rem rgba(79, 70, 229, 0.14);
+  border-color: rgba(79, 70, 229, 0.4);
+}
+
+@media (max-width: 991px) {
+  .hero-card h1 {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .auth-card,
+  .hero-card,
+  .card,
+  .stat-card {
+    border-radius: 20px;
+  }
+}

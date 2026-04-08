@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | Catatan Keuangan</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page">
+  <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-primary" href="#">Finance Tracker</a>
+      <div class="d-flex align-items-center gap-2">
+        <span id="welcomeUser" class="badge rounded-pill text-bg-light px-3 py-2">Memuat...</span>
+        <button class="btn btn-outline-danger btn-sm" id="logoutBtn">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-4">
+    <div class="hero-card p-4 p-lg-5 mb-4">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <span class="badge text-bg-light text-primary mb-3">Duitopia</span>
+          <h1 class="fw-bold mb-2">Ayooo Catat, edit, dan pantau semua transaksi kamu dalam satu tempat</h1>
+        </div>
+        <div class="col-lg-4">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <small>Total Pemasukan</small>
+              <h4 id="totalIncome">Rp0</h4>
+            </div>
+            <div class="stat-card">
+              <small>Total Pengeluaran</small>
+              <h4 id="totalExpense">Rp0</h4>
+            </div>
+            <div class="stat-card full">
+              <small>Saldo</small>
+              <h3 id="totalBalance">Rp0</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="dashboardAlert"></div>
+
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-header bg-white border-0 pt-4 px-4">
+            <h4 class="mb-1">Form Transaksi</h4>
+            <p class="text-muted mb-0">Tambah atau edit data transaksi keuangan.</p>
+          </div>
+          <div class="card-body px-4 pb-4">
+            <form id="transactionForm">
+              <input type="hidden" id="transactionId">
+              <div class="row g-3">
+                <div class="col-12">
+                  <label class="form-label">Judul Transaksi</label>
+                  <input type="text" id="title" class="form-control" placeholder="Contoh: Gaji Bulanan" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Jumlah</label>
+                  <input type="number" id="amount" class="form-control" placeholder="5000000" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Tipe</label>
+                  <select id="type" class="form-select" required>
+                    <option value="income">Pemasukan</option>
+                    <option value="expense">Pengeluaran</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Kategori</label>
+                  <input type="text" id="category" class="form-control" placeholder="Gaji / Makan / Transport" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Tanggal</label>
+                  <input type="date" id="transactionDate" class="form-control" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Metode Pembayaran</label>
+                  <select id="paymentMethod" class="form-select" required>
+                    <option value="Cash">Cash</option>
+                    <option value="Transfer">Transfer</option>
+                    <option value="E-Wallet">E-Wallet</option>
+                    <option value="Debit Card">Debit Card</option>
+                    <option value="Credit Card">Credit Card</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Status</label>
+                  <select id="status" class="form-select" required>
+                    <option value="Selesai">Selesai</option>
+                    <option value="Pending">Pending</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Catatan</label>
+                  <textarea id="note" class="form-control" rows="3" placeholder="Catatan tambahan transaksi"></textarea>
+                </div>
+                <div class="col-12 d-flex gap-2">
+                  <button type="submit" class="btn btn-primary flex-fill" id="submitBtn">Simpan Transaksi</button>
+                  <button type="button" class="btn btn-outline-secondary" id="cancelEditBtn">Reset</button>
+                </div>
+              </div>
+            </form>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="card border-0 shadow-sm">
+          <div class="card-header bg-white border-0 pt-4 px-4">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+              <div>
+                <h4 class="mb-1">Daftar Transaksi</h4>
+                <p class="text-muted mb-0">Semua data tersimpan di Firebase Realtime Database.</p>
+              </div>
+              <div class="d-flex gap-2 w-100 w-md-auto">
+                <input type="text" id="searchInput" class="form-control" placeholder="Cari judul / kategori">
+                <select id="filterType" class="form-select">
+                  <option value="all">Semua</option>
+                  <option value="income">Pemasukan</option>
+                  <option value="expense">Pengeluaran</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="card-body px-4 pb-4">
+            <div class="table-responsive">
+              <table class="table align-middle custom-table">
+                <thead>
+                  <tr>
+                    <th>Judul</th>
+                    <th>Tipe</th>
+                    <th>Kategori</th>
+                    <th>Tanggal</th>
+                    <th>Jumlah</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="transactionTableBody">
+                  <tr>
+                    <td colspan="7" class="text-center text-muted py-4">Belum ada data transaksi.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+  <script src="firebase.js"></script>
+  <script src="auth.js"></script>
+  <script src="crud.js"></script>
+</body>
+</html>
